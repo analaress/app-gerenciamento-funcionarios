@@ -353,15 +353,25 @@
                     </div>
 
 
-                    <!-- BOTÃO -->
+                    <!-- BOTÕES -->
 
                     <div class="form-actions">
 
                         <button
                             type="submit"
                             class="btn-primary"
+                            id="btn-empresa-submit"
                         >
                             Cadastrar Empresa
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="btn-cancelar-edicao"
+                            style="display: none;"
+                        >
+                            Cancelar
                         </button>
 
                     </div>
@@ -402,7 +412,9 @@
 
             <div class="form-card">
                 <h2>Colaboradores cadastrados</h2>
-                <div id="lista-colaboradores"><p>Carregando...</p></div>
+                <div id="lista-colaboradores">
+                    <p>Carregando...</p>
+                </div>
             </div>
 
         </section>
