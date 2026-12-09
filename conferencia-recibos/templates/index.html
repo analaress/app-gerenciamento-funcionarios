@@ -7,28 +7,24 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<header class="topo">
-  <h1>Conferência de recibos</h1>
-  <nav class="contadores" id="contadores">
-    <span><b data-k="pendente">0</b> Pendentes</span>
-    <span><b data-k="em_conferencia">0</b> Em conferência</span>
-    <span><b data-k="gerado">0</b> Gerados</span>
-    <span><b data-k="enviado">0</b> Enviados</span>
-    <span><b data-k="erro">0</b> Com erro</span>
-  </nav>
-  <div class="topo-dir">
-    <a href="/cadastros" class="link-topo">Cadastros</a>
-    <label for="responsavel">Responsável</label>
-    <input id="responsavel" placeholder="seu.usuario" autocomplete="off">
-  </div>
-</header>
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-recibo" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+</svg>
 
 <div class="layout">
   <aside class="lateral">
-    <div class="lateral-filtros">
-      <button class="btn primario largo" id="btnNovo">Novo recibo</button>
-      <input id="busca" type="search" placeholder="Buscar por nome ou CPF">
-      <select id="filtroStatus">
+    <div class="lateral-cab">
+      <div class="linha">
+        <h1>Recibos</h1>
+        <button class="btn primario pequeno" id="btnNovo"><svg aria-hidden="true" class="icone"><use href="#i-mais"></use></svg> Novo</button>
+      </div>
+      <div class="busca">
+        <svg aria-hidden="true" class="icone"><use href="#i-busca"></use></svg>
+        <input id="busca" class="campo" type="search" placeholder="Buscar por nome ou CPF..." aria-label="Buscar recibo por nome ou CPF">
+      </div>
+      <select id="filtroStatus" aria-label="Filtrar por status">
         <option value="">Todos os status</option>
         <option value="pendente">Pendente</option>
         <option value="em_conferencia">Em conferência</option>
@@ -36,12 +32,28 @@
         <option value="enviado">Enviado</option>
         <option value="erro">Com erro</option>
       </select>
+      <label class="responsavel" for="responsavel">Responsável
+        <input id="responsavel" class="campo" placeholder="seu.usuario" autocomplete="off">
+      </label>
     </div>
     <ul class="lista" id="lista"></ul>
+    <div class="lateral-rodape"><a href="{{ url_for('cadastros') }}">Cadastros dos recibos ›</a></div>
   </aside>
 
   <main class="principal" id="principal">
-    <div class="vazio" id="vazio">Selecione um recibo na lista ou crie um novo para começar a conferência.</div>
+    <nav class="contadores" id="contadores" aria-label="Recibos por status">
+      <span class="c-pendente"><b data-k="pendente">0</b> Pendentes</span>
+      <span class="c-em_conferencia"><b data-k="em_conferencia">0</b> Em conferência</span>
+      <span class="c-gerado"><b data-k="gerado">0</b> Gerados</span>
+      <span class="c-enviado"><b data-k="enviado">0</b> Enviados</span>
+      <span class="c-erro"><b data-k="erro">0</b> Com erro</span>
+    </nav>
+
+    <div class="vazio" id="vazio">
+      <svg aria-hidden="true" class="icone g"><use href="#i-recibo"></use></svg>
+      <p>Selecione um recibo ou crie um novo</p>
+      <button class="btn primario" id="btnNovo2" type="button"><svg aria-hidden="true" class="icone"><use href="#i-mais"></use></svg> Novo Recibo</button>
+    </div>
 
     <section class="detalhe" id="detalhe" hidden>
       <div class="detalhe-cab">
@@ -165,6 +177,7 @@
 </dialog>
 
 <div class="toasts" id="toasts"></div>
+<script>const BASE = {{ request.script_root|tojson }};</script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

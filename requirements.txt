@@ -8,3 +8,5 @@ openpyxl
 email-validator
 httpx
 jinja2
+flask
+a2wsgi

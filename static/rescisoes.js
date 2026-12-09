@@ -19,7 +19,7 @@
     DESCONTO: "Descontos",
     INFORMATIVO: "Informativos (aparecem no documento, não entram no líquido)",
   };
-  const TIPO_DOC_TEXTO = { RESCISAO: "Rescisão" }; // outros tipos de documento aparecem como vêm da API
+  const TIPO_DOC_TEXTO = { RESCISAO: "Rescisão", RECIBO: "Recibo" }; // outros tipos de documento aparecem como vêm da API
   const CODIGOS_SUGERIDOS = [30, 31, 35, 36, 42]; // verbas que o botão "Sugerir valores" preenche
   const PODE_GERAR = ["EM_CONFERENCIA", "ERRO_GERACAO"];
   const PODE_BAIXAR_E_ENVIAR = ["GERADO", "ENVIADO", "ERRO_ENVIO"];
@@ -88,6 +88,19 @@
   }
 
   // "rescisao-3" (referência gravada no histórico) -> 3. Qualquer outra coisa -> null.
+  function idReciboDaReferencia(referencia) {
+    const m = /^recibo-(\d+)$/.exec(String(referencia === null || referencia === undefined ? "" : referencia));
+    return m ? Number(m[1]) : null;
+  }
+
+  // abre a aba Recibos já com o recibo escolhido
+  function abrirRecibo(id) {
+    const moldura = document.getElementById("moldura-recibos");
+    if (moldura) moldura.src = `/conferencia/?recibo=${id}`;
+    const menu = document.querySelector('.menu-item[data-page="recibos"]');
+    if (menu) menu.click();
+  }
+
   function idRescisaoDaReferencia(referencia) {
     const m = /^rescisao-(\d+)$/.exec(String(referencia === null || referencia === undefined ? "" : referencia));
     return m ? Number(m[1]) : null;
@@ -259,9 +272,11 @@
       }
       const linhas = registros.map((h) => {
         const id = idRescisaoDaReferencia(h.referencia);
-        const abrivel = h.tipo === "RESCISAO" && id !== null;
+        const reciboId = h.tipo === "RECIBO" ? idReciboDaReferencia(h.referencia) : null;
+        const abrivel = (h.tipo === "RESCISAO" && id !== null) || reciboId !== null;
+        const atributos = reciboId !== null ? `data-recibo="${reciboId}"` : `data-rescisao="${id}"`;
         return `
-          <tr${abrivel ? ` class="resc-linha" data-rescisao="${id}" tabindex="0"` : ""}>
+          <tr${abrivel ? ` class="resc-linha" ${atributos} tabindex="0"` : ""}>
             <td>${esc(TIPO_DOC_TEXTO[h.tipo] || h.tipo)}</td>
             <td>${esc(h.colaborador_nome)}</td>
             <td>${esc(h.empresa)}</td>
@@ -276,7 +291,7 @@
           <thead><tr><th>Tipo</th><th>Colaborador</th><th>Empresa</th><th>Status</th><th>Gerado em</th><th>Enviado em</th><th></th></tr></thead>
           <tbody>${linhas}</tbody>
         </table>
-        <p class="resc-dica">Clique em uma rescisão para abrir: dá para corrigir, gerar o PDF, baixar e reenviar.</p>`;
+        <p class="resc-dica">Clique em um documento para abrir: dá para corrigir, gerar o PDF, baixar e reenviar.</p>`;
     } catch (erro) {
       if (numero !== estado.consultaHistorico) return;
       alvo.innerHTML = `<p>Não foi possível carregar: ${esc(erro.message)}</p>`;
@@ -597,6 +612,8 @@
     });
 
     const abrirDoHistorico = (evento) => {
+      const recibo = evento.target.closest("tr[data-recibo]");
+      if (recibo) { abrirRecibo(Number(recibo.dataset.recibo)); return; }
       const linha = evento.target.closest("tr[data-rescisao]");
       if (linha) irParaRescisao(Number(linha.dataset.rescisao), "historico");
     };
