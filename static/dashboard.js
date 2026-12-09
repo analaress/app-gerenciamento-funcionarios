@@ -82,7 +82,13 @@ function tempoDeEmpresa(iso) {
 }
 
 function icone(nome, classe) {
-    return `<svg class="icone${classe ? " " + classe : ""}"><use href="#i-${nome}"></use></svg>`;
+    return `<svg class="icone${classe ? " " + classe : ""}" aria-hidden="true"><use href="#i-${nome}"></use></svg>`;
+}
+
+// erro inesperado ao carregar uma tela: registra no console e avisa na tela
+function registrarErro(erro) {
+    console.error(erro);
+    aviso("Não foi possível carregar os dados: " + erro.message, "erro");
 }
 
 function etiquetaStatus(status) {
@@ -119,10 +125,10 @@ menuItems.forEach((item) => {
         const selectedPage = document.getElementById(pageId);
         if (selectedPage) selectedPage.classList.add("active-page");
 
-        if (pageId === "dashboard") carregarDashboard();
-        if (pageId === "empresa") carregarEmpresas();
-        if (pageId === "colaboradores") carregarColaboradores();
-        if (pageId === "historico") carregarResumoHistorico();
+        if (pageId === "dashboard") carregarDashboard().catch(registrarErro);
+        if (pageId === "empresa") carregarEmpresas().catch(registrarErro);
+        if (pageId === "colaboradores") carregarColaboradores().catch(registrarErro);
+        if (pageId === "historico") carregarResumoHistorico().catch(registrarErro);
     });
 });
 
@@ -488,7 +494,7 @@ async function carregarResumoHistorico() {
 
 
 prepararColaboradores();
-carregarDashboard();
+carregarDashboard().catch(registrarErro);
 
 
 
@@ -627,7 +633,7 @@ empresaForm.addEventListener("submit", async (event) => {
 
         sairDoModoEdicao();
 
-        carregarEmpresas();
+        await carregarEmpresas();
 
 
     } catch (erro) {
@@ -1076,7 +1082,7 @@ async function excluirEmpresa(empresaId) {
         );
 
 
-        carregarEmpresas();
+        await carregarEmpresas();
 
 
     } catch (erro) {

@@ -367,7 +367,7 @@ function iniciar() {
 
   // aberto a partir do Histórico: /conferencia/?recibo=12
   const pedido = Number(new URLSearchParams(location.search).get("recibo"));
-  if (pedido) abrir(pedido);
+  if (pedido) abrir(pedido).catch((e) => toast(e.message, "erro"));
 }
 
 iniciar();

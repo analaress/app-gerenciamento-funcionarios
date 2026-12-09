@@ -13,8 +13,8 @@
 
 <body>
 
-    <!-- ÍCONES (desenhos usados nas telas: <svg class="icone"><use href="#i-nome"></use></svg>) -->
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <!-- ÍCONES (desenhos usados nas telas: <svg aria-hidden="true" class="icone"><use href="#i-nome"></use></svg>) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
         <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
         <symbol id="i-empresa" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
         <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
@@ -48,27 +48,27 @@
 
         <nav class="menu">
             <button class="menu-item active" data-page="dashboard">
-                <svg class="icone"><use href="#i-dashboard"></use></svg>
+                <svg aria-hidden="true" class="icone"><use href="#i-dashboard"></use></svg>
                 <span>Dashboard</span>
             </button>
             <button class="menu-item" data-page="empresa">
-                <svg class="icone"><use href="#i-empresa"></use></svg>
+                <svg aria-hidden="true" class="icone"><use href="#i-empresa"></use></svg>
                 <span>Empresa</span>
             </button>
             <button class="menu-item" data-page="colaboradores">
-                <svg class="icone"><use href="#i-usuarios"></use></svg>
+                <svg aria-hidden="true" class="icone"><use href="#i-usuarios"></use></svg>
                 <span>Colaboradores</span>
             </button>
             <button class="menu-item" data-page="recibos">
-                <svg class="icone"><use href="#i-recibo"></use></svg>
+                <svg aria-hidden="true" class="icone"><use href="#i-recibo"></use></svg>
                 <span>Recibos</span>
             </button>
             <button class="menu-item" data-page="rescisao">
-                <svg class="icone"><use href="#i-rescisao"></use></svg>
+                <svg aria-hidden="true" class="icone"><use href="#i-rescisao"></use></svg>
                 <span>Rescisões</span>
             </button>
             <button class="menu-item" data-page="historico">
-                <svg class="icone"><use href="#i-historico"></use></svg>
+                <svg aria-hidden="true" class="icone"><use href="#i-historico"></use></svg>
                 <span>Histórico</span>
             </button>
         </nav>
@@ -99,7 +99,7 @@
                         <p id="d-data"></p>
                     </div>
                     <div class="alerta" id="d-alerta" hidden>
-                        <svg class="icone"><use href="#i-alerta"></use></svg>
+                        <svg aria-hidden="true" class="icone"><use href="#i-alerta"></use></svg>
                         <span id="d-alerta-texto"></span>
                     </div>
                 </header>
@@ -108,20 +108,20 @@
                     <div class="card span-2">
                         <div class="card-cab">
                             <h2 class="card-titulo">Recibos</h2>
-                            <button type="button" class="link-seta" data-ir="recibos">Gerenciar <svg class="icone"><use href="#i-seta"></use></svg></button>
+                            <button type="button" class="link-seta" data-ir="recibos">Gerenciar <svg aria-hidden="true" class="icone"><use href="#i-seta"></use></svg></button>
                         </div>
                         <div class="card-corpo">
                             <div class="grade-n c3">
                                 <div class="contador ambar">
-                                    <div class="contador-topo">Pendentes <svg class="icone"><use href="#i-relogio"></use></svg></div>
+                                    <div class="contador-topo">Pendentes <svg aria-hidden="true" class="icone"><use href="#i-relogio"></use></svg></div>
                                     <p id="d-rec-pend">–</p>
                                 </div>
                                 <div class="contador roxo">
-                                    <div class="contador-topo">Gerados <svg class="icone"><use href="#i-recibo"></use></svg></div>
+                                    <div class="contador-topo">Gerados <svg aria-hidden="true" class="icone"><use href="#i-recibo"></use></svg></div>
                                     <p id="d-rec-ger">–</p>
                                 </div>
                                 <div class="contador verde">
-                                    <div class="contador-topo">Enviados <svg class="icone"><use href="#i-ok"></use></svg></div>
+                                    <div class="contador-topo">Enviados <svg aria-hidden="true" class="icone"><use href="#i-ok"></use></svg></div>
                                     <p id="d-rec-env">–</p>
                                 </div>
                             </div>
@@ -129,12 +129,12 @@
                     </div>
 
                     <div class="card-destaque">
-                        <div class="topo">Aguardando envio <svg class="icone"><use href="#i-enviar"></use></svg></div>
+                        <div class="topo">Aguardando envio <svg aria-hidden="true" class="icone"><use href="#i-enviar"></use></svg></div>
                         <div>
                             <p class="numero" id="d-aguardando">–</p>
                             <p class="texto">documento(s) gerados, ainda não enviados</p>
                         </div>
-                        <button type="button" class="link-seta" data-ir="historico">Ver todos <svg class="icone"><use href="#i-seta"></use></svg></button>
+                        <button type="button" class="link-seta" data-ir="historico">Ver todos <svg aria-hidden="true" class="icone"><use href="#i-seta"></use></svg></button>
                     </div>
                 </div>
 
@@ -142,16 +142,16 @@
                     <div class="card span-2">
                         <div class="card-cab">
                             <h2 class="card-titulo">Rescisões</h2>
-                            <button type="button" class="link-seta" data-ir="rescisao">Gerenciar <svg class="icone"><use href="#i-seta"></use></svg></button>
+                            <button type="button" class="link-seta" data-ir="rescisao">Gerenciar <svg aria-hidden="true" class="icone"><use href="#i-seta"></use></svg></button>
                         </div>
                         <div class="card-corpo">
                             <div class="grade-n c2">
                                 <div class="contador vermelho">
-                                    <div class="contador-topo">Pendentes <svg class="icone"><use href="#i-relogio"></use></svg></div>
+                                    <div class="contador-topo">Pendentes <svg aria-hidden="true" class="icone"><use href="#i-relogio"></use></svg></div>
                                     <p id="d-resc-pend">–</p>
                                 </div>
                                 <div class="contador roxo">
-                                    <div class="contador-topo">Geradas <svg class="icone"><use href="#i-rescisao"></use></svg></div>
+                                    <div class="contador-topo">Geradas <svg aria-hidden="true" class="icone"><use href="#i-rescisao"></use></svg></div>
                                     <p id="d-resc-ger">–</p>
                                 </div>
                             </div>
@@ -161,12 +161,12 @@
                     <div class="card">
                         <div class="card-cab">
                             <h2 class="card-titulo">Colaboradores</h2>
-                            <button type="button" class="link-seta" data-ir="colaboradores">Ver todos <svg class="icone"><use href="#i-seta"></use></svg></button>
+                            <button type="button" class="link-seta" data-ir="colaboradores">Ver todos <svg aria-hidden="true" class="icone"><use href="#i-seta"></use></svg></button>
                         </div>
                         <div class="card-corpo">
                             <div class="linha-resumo verde"><span><i class="ponto"></i>Ativos</span><b id="d-col-ativos">–</b></div>
                             <div class="linha-resumo cinza"><span><i class="ponto"></i>Desligados</span><b id="d-col-desl">–</b></div>
-                            <div class="linha-resumo azul"><span><svg class="icone"><use href="#i-subindo"></use></svg>Total</span><b id="d-col-total">–</b></div>
+                            <div class="linha-resumo azul"><span><svg aria-hidden="true" class="icone"><use href="#i-subindo"></use></svg>Total</span><b id="d-col-total">–</b></div>
                         </div>
                     </div>
                 </div>
@@ -174,7 +174,7 @@
                 <div class="card">
                     <div class="card-cab">
                         <h2 class="card-titulo normal">Atividade Recente</h2>
-                        <button type="button" class="link-seta" data-ir="historico">Ver histórico completo <svg class="icone"><use href="#i-seta"></use></svg></button>
+                        <button type="button" class="link-seta" data-ir="historico">Ver histórico completo <svg aria-hidden="true" class="icone"><use href="#i-seta"></use></svg></button>
                     </div>
                     <table class="tabela">
                         <thead>
@@ -299,11 +299,11 @@
                     <div class="linha">
                         <h1>Colaboradores</h1>
                         <button type="button" class="btn-primary btn-pequeno" id="col-novo">
-                            <svg class="icone"><use href="#i-mais"></use></svg> Novo
+                            <svg aria-hidden="true" class="icone"><use href="#i-mais"></use></svg> Novo
                         </button>
                     </div>
                     <div class="busca">
-                        <svg class="icone"><use href="#i-busca"></use></svg>
+                        <svg aria-hidden="true" class="icone"><use href="#i-busca"></use></svg>
                         <input type="search" class="campo" id="col-busca" placeholder="Nome, CPF ou empresa..." aria-label="Buscar colaborador">
                     </div>
                     <div class="pilulas" id="col-filtros">
@@ -320,7 +320,7 @@
 
             <div class="painel-detalhe" id="col-detalhe">
                 <div class="vazio-centro">
-                    <svg class="icone g"><use href="#i-usuario-ok"></use></svg>
+                    <svg aria-hidden="true" class="icone g"><use href="#i-usuario-ok"></use></svg>
                     <p>Selecione um colaborador para visualizar os dados.</p>
                 </div>
             </div>
@@ -396,7 +396,7 @@
 
             <div id="resc-barra" class="resc-barra">
                 <button type="button" class="btn-primary" id="resc-nova">
-                    <svg class="icone"><use href="#i-mais"></use></svg> Nova rescisão
+                    <svg aria-hidden="true" class="icone"><use href="#i-mais"></use></svg> Nova rescisão
                 </button>
             </div>
 
@@ -496,7 +496,7 @@
 
                 <div class="filtros">
                     <div class="busca">
-                        <svg class="icone"><use href="#i-busca"></use></svg>
+                        <svg aria-hidden="true" class="icone"><use href="#i-busca"></use></svg>
                         <input type="search" class="campo" id="resc-h-busca" placeholder="Buscar por nome, CPF ou empresa..." aria-label="Buscar por nome, CPF ou empresa">
                     </div>
                     <select id="resc-h-tipo" aria-label="Tipo de documento">
