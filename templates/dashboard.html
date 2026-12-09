@@ -13,63 +13,72 @@
 
 <body>
 
+    <!-- ÍCONES (desenhos usados nas telas: <svg class="icone"><use href="#i-nome"></use></svg>) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+        <symbol id="i-empresa" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+        <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-usuario-ok" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
+        <symbol id="i-recibo" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+        <symbol id="i-rescisao" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m8 12.5-5 5"/><path d="m3 12.5 5 5"/></symbol>
+        <symbol id="i-historico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+        <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+        <symbol id="i-ok" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></symbol>
+        <symbol id="i-enviar" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+        <symbol id="i-alerta" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+        <symbol id="i-subindo" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+        <symbol id="i-mais" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+        <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+        <symbol id="i-email" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-dinheiro" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    </svg>
+
+
     <!-- MENU LATERAL -->
     <aside class="sidebar">
 
         <div class="logo">
             <div class="logo-icon">P</div>
-
             <div>
                 <strong>Player</strong>
                 <span>Contabilidade</span>
             </div>
         </div>
 
-        <!-- NAVEGAÇÃO -->
         <nav class="menu">
-
             <button class="menu-item active" data-page="dashboard">
-                <span>▦</span>
-                Dashboard
+                <svg class="icone"><use href="#i-dashboard"></use></svg>
+                <span>Dashboard</span>
             </button>
-
             <button class="menu-item" data-page="empresa">
-                <span>🏢</span>
-                Empresa
+                <svg class="icone"><use href="#i-empresa"></use></svg>
+                <span>Empresa</span>
             </button>
-
             <button class="menu-item" data-page="colaboradores">
-                <span>♙</span>
-                Colaboradores
+                <svg class="icone"><use href="#i-usuarios"></use></svg>
+                <span>Colaboradores</span>
             </button>
-
             <button class="menu-item" data-page="recibos">
-                <span>▣</span>
-                Recibos
+                <svg class="icone"><use href="#i-recibo"></use></svg>
+                <span>Recibos</span>
             </button>
-
             <button class="menu-item" data-page="rescisao">
-                <span>▣</span>
-                Rescisões
+                <svg class="icone"><use href="#i-rescisao"></use></svg>
+                <span>Rescisões</span>
             </button>
-
             <button class="menu-item" data-page="historico">
-                <span>◷</span>
-                Histórico
+                <svg class="icone"><use href="#i-historico"></use></svg>
+                <span>Histórico</span>
             </button>
-
         </nav>
 
-        <!-- USUÁRIO -->
         <div class="user-area">
-
             <div class="user-icon">RH</div>
-
             <div>
                 <strong>RH Operacional</strong>
                 <span>rh@player.com.br</span>
             </div>
-
         </div>
 
     </aside>
@@ -81,320 +90,200 @@
         <!-- ========================= -->
         <!-- DASHBOARD -->
         <!-- ========================= -->
-
         <section id="dashboard" class="page active-page">
+            <div class="dash">
 
-            <header class="page-header">
+                <header class="page-header" style="margin-bottom: 0;">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p id="d-data"></p>
+                    </div>
+                    <div class="alerta" id="d-alerta" hidden>
+                        <svg class="icone"><use href="#i-alerta"></use></svg>
+                        <span id="d-alerta-texto"></span>
+                    </div>
+                </header>
 
-                <div>
-                    <h1>Dashboard</h1>
-                    <p>Bem-vindo ao sistema de gerenciamento.</p>
+                <div class="grade-3">
+                    <div class="card span-2">
+                        <div class="card-cab">
+                            <h2 class="card-titulo">Recibos</h2>
+                            <button type="button" class="link-seta" data-ir="recibos">Gerenciar <svg class="icone"><use href="#i-seta"></use></svg></button>
+                        </div>
+                        <div class="card-corpo">
+                            <div class="grade-n c3">
+                                <div class="contador ambar">
+                                    <div class="contador-topo">Pendentes <svg class="icone"><use href="#i-relogio"></use></svg></div>
+                                    <p id="d-rec-pend">–</p>
+                                </div>
+                                <div class="contador roxo">
+                                    <div class="contador-topo">Gerados <svg class="icone"><use href="#i-recibo"></use></svg></div>
+                                    <p id="d-rec-ger">–</p>
+                                </div>
+                                <div class="contador verde">
+                                    <div class="contador-topo">Enviados <svg class="icone"><use href="#i-ok"></use></svg></div>
+                                    <p id="d-rec-env">–</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-destaque">
+                        <div class="topo">Aguardando envio <svg class="icone"><use href="#i-enviar"></use></svg></div>
+                        <div>
+                            <p class="numero" id="d-aguardando">–</p>
+                            <p class="texto">documento(s) gerados, ainda não enviados</p>
+                        </div>
+                        <button type="button" class="link-seta" data-ir="historico">Ver todos <svg class="icone"><use href="#i-seta"></use></svg></button>
+                    </div>
                 </div>
 
-            </header>
+                <div class="grade-3">
+                    <div class="card span-2">
+                        <div class="card-cab">
+                            <h2 class="card-titulo">Rescisões</h2>
+                            <button type="button" class="link-seta" data-ir="rescisao">Gerenciar <svg class="icone"><use href="#i-seta"></use></svg></button>
+                        </div>
+                        <div class="card-corpo">
+                            <div class="grade-n c2">
+                                <div class="contador vermelho">
+                                    <div class="contador-topo">Pendentes <svg class="icone"><use href="#i-relogio"></use></svg></div>
+                                    <p id="d-resc-pend">–</p>
+                                </div>
+                                <div class="contador roxo">
+                                    <div class="contador-topo">Geradas <svg class="icone"><use href="#i-rescisao"></use></svg></div>
+                                    <p id="d-resc-ger">–</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-            <div class="dashboard-card">
+                    <div class="card">
+                        <div class="card-cab">
+                            <h2 class="card-titulo">Colaboradores</h2>
+                            <button type="button" class="link-seta" data-ir="colaboradores">Ver todos <svg class="icone"><use href="#i-seta"></use></svg></button>
+                        </div>
+                        <div class="card-corpo">
+                            <div class="linha-resumo verde"><span><i class="ponto"></i>Ativos</span><b id="d-col-ativos">–</b></div>
+                            <div class="linha-resumo cinza"><span><i class="ponto"></i>Desligados</span><b id="d-col-desl">–</b></div>
+                            <div class="linha-resumo azul"><span><svg class="icone"><use href="#i-subindo"></use></svg>Total</span><b id="d-col-total">–</b></div>
+                        </div>
+                    </div>
+                </div>
 
-                <h2>Bem-vindo!</h2>
-
-                <p>
-                    Utilize o menu lateral para acessar as funcionalidades
-                    do sistema.
-                </p>
+                <div class="card">
+                    <div class="card-cab">
+                        <h2 class="card-titulo normal">Atividade Recente</h2>
+                        <button type="button" class="link-seta" data-ir="historico">Ver histórico completo <svg class="icone"><use href="#i-seta"></use></svg></button>
+                    </div>
+                    <table class="tabela">
+                        <thead>
+                            <tr><th>Colaborador</th><th>Empresa</th><th>Tipo</th><th>Referência</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="d-atividade">
+                            <tr><td colspan="5" class="tabela-vazia">Carregando...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
             </div>
-
         </section>
 
 
         <!-- ========================= -->
         <!-- EMPRESA -->
         <!-- ========================= -->
-
         <section id="empresa" class="page">
 
             <header class="page-header">
-
                 <div>
                     <h1>Empresa</h1>
                     <p>Cadastre e consulte os dados da empresa.</p>
                 </div>
-
             </header>
 
-
-            <!-- FORMULÁRIO -->
             <div class="form-card">
 
                 <h2>Dados da empresa</h2>
 
                 <form id="empresa-form">
 
-                    <!-- DADOS PRINCIPAIS -->
-
                     <div class="form-grid">
-
                         <div class="form-group">
-
-                            <label for="razao-social">
-                                Razão Social
-                            </label>
-
-                            <input
-                                type="text"
-                                id="razao-social"
-                                name="razao_social"
-                                required
-                            >
-
+                            <label for="razao-social">Razão Social</label>
+                            <input type="text" id="razao-social" name="razao_social" required>
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="nome-fantasia">
-                                Nome Fantasia
-                            </label>
-
-                            <input
-                                type="text"
-                                id="nome-fantasia"
-                                name="nome_fantasia"
-                                required
-                            >
-
+                            <label for="nome-fantasia">Nome Fantasia</label>
+                            <input type="text" id="nome-fantasia" name="nome_fantasia" required>
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="cnpj">
-                                CNPJ
-                            </label>
-
-                            <input
-                                type="text"
-                                id="cnpj"
-                                name="cnpj"
-                                required
-                            >
-
+                            <label for="cnpj">CNPJ</label>
+                            <input type="text" id="cnpj" name="cnpj" required>
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="email">
-                                E-mail
-                            </label>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                required
-                            >
-
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="telefone">
-                                Telefone
-                            </label>
-
-                            <input
-                                type="tel"
-                                id="telefone"
-                                name="telefone"
-                                required
-                            >
-
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" required>
                         </div>
-
                     </div>
-
-
-                    <!-- ENDEREÇO -->
 
                     <h2>Endereço</h2>
-
                     <div class="form-grid">
-
                         <div class="form-group">
-
-                            <label for="cep">
-                                CEP
-                            </label>
-
-                            <input
-                                type="text"
-                                id="cep"
-                                name="cep"
-                            >
-
+                            <label for="cep">CEP</label>
+                            <input type="text" id="cep" name="cep">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="logradouro">
-                                Logradouro
-                            </label>
-
-                            <input
-                                type="text"
-                                id="logradouro"
-                                name="logradouro"
-                            >
-
+                            <label for="logradouro">Logradouro</label>
+                            <input type="text" id="logradouro" name="logradouro">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="numero">
-                                Número
-                            </label>
-
-                            <input
-                                type="text"
-                                id="numero"
-                                name="numero"
-                            >
-
+                            <label for="numero">Número</label>
+                            <input type="text" id="numero" name="numero">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="complemento">
-                                Complemento
-                            </label>
-
-                            <input
-                                type="text"
-                                id="complemento"
-                                name="complemento"
-                            >
-
+                            <label for="complemento">Complemento</label>
+                            <input type="text" id="complemento" name="complemento">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="bairro">
-                                Bairro
-                            </label>
-
-                            <input
-                                type="text"
-                                id="bairro"
-                                name="bairro"
-                            >
-
+                            <label for="bairro">Bairro</label>
+                            <input type="text" id="bairro" name="bairro">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="cidade">
-                                Cidade
-                            </label>
-
-                            <input
-                                type="text"
-                                id="cidade"
-                                name="cidade"
-                            >
-
+                            <label for="cidade">Cidade</label>
+                            <input type="text" id="cidade" name="cidade">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label for="estado">
-                                Estado
-                            </label>
-
-                            <input
-                                type="text"
-                                id="estado"
-                                name="estado"
-                                maxlength="2"
-                            >
-
+                            <label for="estado">Estado</label>
+                            <input type="text" id="estado" name="estado" maxlength="2">
                         </div>
-
                     </div>
-
-
-                    <!-- REPRESENTANTE -->
 
                     <h2>Responsável</h2>
-
                     <div class="form-grid">
-
                         <div class="form-group">
-
-                            <label for="representante-legal">
-                                Representante Legal
-                            </label>
-
-                            <input
-                                type="text"
-                                id="representante-legal"
-                                name="representante_legal"
-                            >
-
+                            <label for="representante-legal">Representante Legal</label>
+                            <input type="text" id="representante-legal" name="representante_legal">
                         </div>
-
                     </div>
 
-
-                    <!-- BOTÕES -->
-
                     <div class="form-actions">
-
-                        <button
-                            type="submit"
-                            class="btn-primary"
-                            id="btn-empresa-submit"
-                        >
-                            Cadastrar Empresa
-                        </button>
-
-                        <button
-                            type="button"
-                            class="btn-secondary"
-                            id="btn-cancelar-edicao"
-                            style="display: none;"
-                        >
-                            Cancelar
-                        </button>
-
+                        <button type="button" class="btn-secondary" id="btn-cancelar-edicao" style="display: none;">Cancelar</button>
+                        <button type="submit" class="btn-primary" id="btn-empresa-submit">Cadastrar Empresa</button>
                     </div>
 
                 </form>
-
             </div>
 
-
-            <!-- ========================= -->
-            <!-- EMPRESAS CADASTRADAS -->
-            <!-- ========================= -->
-
             <div class="form-card empresas-lista-card">
-
                 <h2>Empresas cadastradas</h2>
-
                 <div id="lista-empresas">
-
                     <p>Carregando empresas...</p>
-
                 </div>
-
             </div>
 
         </section>
@@ -403,19 +292,81 @@
         <!-- ========================= -->
         <!-- COLABORADORES -->
         <!-- ========================= -->
+        <section id="colaboradores" class="page tela-cheia">
 
-        <section id="colaboradores" class="page">
+            <div class="painel-lista">
+                <div class="painel-lista-cab">
+                    <div class="linha">
+                        <h1>Colaboradores</h1>
+                        <button type="button" class="btn-primary btn-pequeno" id="col-novo">
+                            <svg class="icone"><use href="#i-mais"></use></svg> Novo
+                        </button>
+                    </div>
+                    <div class="busca">
+                        <svg class="icone"><use href="#i-busca"></use></svg>
+                        <input type="search" class="campo" id="col-busca" placeholder="Nome, CPF ou empresa..." aria-label="Buscar colaborador">
+                    </div>
+                    <div class="pilulas" id="col-filtros">
+                        <button type="button" class="pilula ativa" data-filtro="">Todos</button>
+                        <button type="button" class="pilula" data-filtro="ATIVO">Ativo</button>
+                        <button type="button" class="pilula" data-filtro="DESLIGADO">Desligado</button>
+                    </div>
+                </div>
+                <div class="painel-lista-itens" id="col-lista">
+                    <p class="tabela-vazia">Carregando...</p>
+                </div>
+                <div class="painel-lista-rodape" id="col-rodape"></div>
+            </div>
 
-            <header class="page-header">
-                <h1>Colaboradores</h1>
-            </header>
-
-            <div class="form-card">
-                <h2>Colaboradores cadastrados</h2>
-                <div id="lista-colaboradores">
-                    <p>Carregando...</p>
+            <div class="painel-detalhe" id="col-detalhe">
+                <div class="vazio-centro">
+                    <svg class="icone g"><use href="#i-usuario-ok"></use></svg>
+                    <p>Selecione um colaborador para visualizar os dados.</p>
                 </div>
             </div>
+
+            <!-- Janela: novo colaborador -->
+            <dialog class="janela" id="dlg-colaborador">
+                <form id="form-colaborador" method="dialog" novalidate>
+                    <h2>Novo colaborador</h2>
+                    <p class="nota">Esses dados são usados nos recibos e nas rescisões.</p>
+                    <div class="form-grid">
+                        <div class="form-group inteiro">
+                            <label for="nc-nome">Nome completo</label>
+                            <input id="nc-nome" name="nome" required minlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="nc-cpf">CPF</label>
+                            <input id="nc-cpf" name="cpf" required placeholder="000.000.000-00">
+                        </div>
+                        <div class="form-group">
+                            <label for="nc-email">E-mail</label>
+                            <input id="nc-email" name="email" type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nc-cargo">Cargo</label>
+                            <input id="nc-cargo" name="cargo" required minlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="nc-empresa">Empresa</label>
+                            <select id="nc-empresa" name="empresa_id" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nc-salario">Salário (R$)</label>
+                            <input id="nc-salario" name="salario" type="number" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="nc-admissao">Data de admissão</label>
+                            <input id="nc-admissao" name="data_admissao" type="date">
+                        </div>
+                    </div>
+                    <div class="janela-erro" id="nc-erro" hidden></div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="nc-cancelar">Cancelar</button>
+                        <button type="submit" class="btn-primary" id="nc-salvar">Cadastrar</button>
+                    </div>
+                </form>
+            </dialog>
 
         </section>
 
@@ -423,41 +374,31 @@
         <!-- ========================= -->
         <!-- RECIBOS -->
         <!-- ========================= -->
-
-        <section id="recibos" class="page">
-
-            <header class="page-header">
-                <h1>Recibos</h1>
-            </header>
-
-            <div class="empty-card">
-                <p>Recibos ainda não possuem endpoint próprio nesta versão.</p>
-            </div>
-
+        <section id="recibos" class="page tela-cheia">
+            <!-- Tela de conferência de recibos (pasta conferencia-recibos, servida em /conferencia/) -->
+            <iframe class="moldura-recibos" id="moldura-recibos" src="/conferencia/" title="Conferência de recibos"></iframe>
         </section>
 
 
         <!-- ========================= -->
         <!-- RESCISÕES -->
         <!-- ========================= -->
-
         <section id="rescisao" class="page">
 
             <header class="page-header">
-
                 <div>
                     <h1>Rescisões</h1>
                     <p>Crie a rescisão, confira os valores, gere o PDF e envie por e-mail.</p>
                 </div>
-
             </header>
 
             <div id="resc-mensagem" class="resc-msg resc-oculto"></div>
 
             <div id="resc-barra" class="resc-barra">
-                <button type="button" class="btn-primary" id="resc-nova">+ Nova rescisão</button>
+                <button type="button" class="btn-primary" id="resc-nova">
+                    <svg class="icone"><use href="#i-mais"></use></svg> Nova rescisão
+                </button>
             </div>
-
 
             <!-- LISTA -->
             <div class="form-card" id="resc-lista-card">
@@ -466,57 +407,44 @@
                 <div id="resc-lista"><p>Carregando...</p></div>
             </div>
 
-
             <!-- DETALHE -->
             <div class="form-card resc-oculto" id="resc-detalhe-card">
                 <div id="resc-detalhe"></div>
             </div>
 
-
             <!-- FORMULÁRIO (nova rescisão / corrigir) -->
             <div class="form-card resc-oculto" id="resc-form-card">
-
                 <h2 id="resc-form-titulo">Nova rescisão</h2>
-
                 <form id="resc-form" novalidate>
-
                     <div class="form-grid">
-
                         <div class="form-group">
                             <label for="resc-colaborador">Colaborador</label>
                             <select id="resc-colaborador"></select>
                         </div>
-
                         <div class="form-group">
                             <label for="resc-data">Data de desligamento</label>
                             <input type="date" id="resc-data">
                         </div>
-
                         <div class="form-group">
                             <label for="resc-aviso">Data do aviso prévio (opcional)</label>
                             <input type="date" id="resc-aviso">
                         </div>
-
                         <div class="form-group">
                             <label for="resc-causa">Causa do afastamento</label>
                             <select id="resc-causa"></select>
                         </div>
-
                         <div class="form-group">
                             <label for="resc-codigo">Código do afastamento (opcional)</label>
                             <input type="text" id="resc-codigo" maxlength="10">
                         </div>
-
                         <div class="form-group">
                             <label for="resc-remuneracao">Remuneração (vazio = salário do colaborador)</label>
                             <input type="number" id="resc-remuneracao" min="0" step="0.01">
                         </div>
-
                         <div class="form-group">
                             <label for="resc-observacoes">Observações (opcional)</label>
                             <input type="text" id="resc-observacoes">
                         </div>
-
                     </div>
 
                     <div class="resc-sugestao">
@@ -535,12 +463,10 @@
                     <p class="resc-dica">Os totais acima são só uma prévia. O sistema recalcula tudo ao salvar.</p>
 
                     <div class="form-actions">
-                        <button type="submit" class="btn-primary" id="resc-salvar">Salvar rescisão</button>
                         <button type="button" class="resc-btn" id="resc-cancelar">Cancelar</button>
+                        <button type="submit" class="btn-primary btn-vermelho" id="resc-salvar">Salvar rescisão</button>
                     </div>
-
                 </form>
-
             </div>
 
         </section>
@@ -549,47 +475,60 @@
         <!-- ========================= -->
         <!-- HISTÓRICO -->
         <!-- ========================= -->
+        <section id="historico" class="page tela-cheia coluna">
 
-        <section id="historico" class="page">
+            <div class="hist-topo">
+                <div class="linha">
+                    <div>
+                        <h1>Histórico de Documentos</h1>
+                        <p id="resc-h-contagem"></p>
+                    </div>
+                    <button type="button" class="btn-secondary" id="resc-h-limpar">Limpar filtros</button>
+                </div>
 
-            <header class="page-header">
-                <h1>Histórico</h1>
-            </header>
+                <div class="totais">
+                    <div class="total ambar"><b id="h-pendentes">–</b> Pendentes</div>
+                    <div class="total roxo"><b id="h-gerados">–</b> Gerados</div>
+                    <div class="total verde"><b id="h-enviados">–</b> Enviados</div>
+                    <div class="total vermelho"><b id="h-erro">–</b> Com Erro</div>
+                    <div class="total azul"><b id="h-total">–</b> Total</div>
+                </div>
 
-            <div class="form-card">
-                <h2>Histórico de documentos</h2>
-
-                <div class="resc-filtros">
-                    <input type="search" id="resc-h-busca" placeholder="Buscar por nome, CPF ou empresa" aria-label="Buscar por nome, CPF ou empresa">
+                <div class="filtros">
+                    <div class="busca">
+                        <svg class="icone"><use href="#i-busca"></use></svg>
+                        <input type="search" class="campo" id="resc-h-busca" placeholder="Buscar por nome, CPF ou empresa..." aria-label="Buscar por nome, CPF ou empresa">
+                    </div>
                     <select id="resc-h-tipo" aria-label="Tipo de documento">
                         <option value="">Todos os tipos</option>
+                        <option value="RECIBO">Recibo</option>
                         <option value="RESCISAO">Rescisão</option>
                     </select>
                     <select id="resc-h-status" aria-label="Status">
                         <option value="">Todos os status</option>
+                        <option value="PENDENTE">Pendente</option>
                         <option value="EM_CONFERENCIA">Em conferência</option>
                         <option value="GERADO">Gerado</option>
                         <option value="ENVIADO">Enviado</option>
                         <option value="ERRO_GERACAO">Erro ao gerar</option>
                         <option value="ERRO_ENVIO">Erro no envio</option>
-                        <option value="PENDENTE">Pendente</option>
                     </select>
-                    <button type="button" class="resc-btn" id="resc-h-limpar">Limpar filtros</button>
                 </div>
-                <p class="resc-dica" id="resc-h-contagem"></p>
+            </div>
 
-                <div id="resc-historico"><p>Carregando...</p></div>
+            <div class="hist-corpo" id="resc-historico">
+                <p>Carregando...</p>
             </div>
 
         </section>
 
     </main>
 
+    <div class="avisos" id="avisos"></div>
 
     <!-- JAVASCRIPT -->
     <script src="/static/dashboard.js"></script>
     <script src="/static/rescisoes.js"></script>
-
 </body>
 
 </html>

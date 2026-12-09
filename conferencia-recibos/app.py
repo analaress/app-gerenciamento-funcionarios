@@ -145,7 +145,7 @@ def resumo():
 def listar_recibos():
     q = (request.args.get("q") or "").strip()
     status = request.args.get("status") or ""
-    sql = """SELECT r.id, r.competencia, r.status, r.liquido, c.nome, c.cpf, e.nome AS empresa
+    sql = """SELECT r.id, r.competencia, r.status, r.liquido, r.atualizado_em, c.nome, c.cpf, e.nome AS empresa
              FROM recibos r JOIN colaboradores c ON c.id = r.colaborador_id
              JOIN empresas e ON e.id = c.empresa_id WHERE 1=1"""
     params = []

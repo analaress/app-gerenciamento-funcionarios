@@ -35,7 +35,7 @@ async function api(metodo, url, corpo) {
     opts.headers["Content-Type"] = "application/json";
     opts.body = JSON.stringify({ ...corpo, responsavel: responsavel() });
   }
-  const resp = await fetch(url, opts);
+  const resp = await fetch(BASE + url, opts);
   const dados = await resp.json().catch(() => ({}));
   if (!resp.ok) throw new Error(dados.erro || `Erro ${resp.status}`);
   return dados;
@@ -43,7 +43,7 @@ async function api(metodo, url, corpo) {
 
 function exigirResponsavel() {
   if (responsavel()) return true;
-  toast("Informe o responsável no topo da tela antes de continuar.", "erro");
+  toast("Informe o responsável (no painel à esquerda) antes de continuar.", "erro");
   $("#responsavel").focus();
   return false;
 }
@@ -64,11 +64,12 @@ async function carregarLista() {
   }
   ul.innerHTML = itens.map((r) => `
     <li data-id="${r.id}" class="${atual && atual.id === r.id ? "ativo" : ""}">
-      <div>
-        <div class="nome">${esc(r.nome)}</div>
-        <div class="meta">${comp(r.competencia)} · R$ ${moeda(r.liquido)}</div>
+      <div class="linha">
+        <span class="nome">${esc(r.nome)}</span>
+        <span class="badge b-${r.status}">${esc(r.status_label)}</span>
       </div>
-      <span class="badge b-${r.status}">${esc(r.status_label)}</span>
+      <div class="meta">${esc(r.empresa)}</div>
+      <div class="meta forte">${comp(r.competencia)} · R$ ${moeda(r.liquido)}</div>
     </li>`).join("");
 }
 
@@ -248,7 +249,7 @@ function fechar() {
 }
 
 async function baixarPdf() {
-  const resp = await fetch(`/api/recibos/${atual.id}/pdf`, { headers: { "X-Responsavel": responsavel() } });
+  const resp = await fetch(`${BASE}/api/recibos/${atual.id}/pdf`, { headers: { "X-Responsavel": responsavel() } });
   if (!resp.ok) {
     const d = await resp.json().catch(() => ({}));
     throw new Error(d.erro || "Não foi possível gerar o PDF.");
@@ -346,6 +347,7 @@ function iniciar() {
   resp.addEventListener("input", () => localStorage.setItem("responsavel", resp.value.trim()));
 
   $("#btnNovo").addEventListener("click", abrirNovo);
+  $("#btnNovo2").addEventListener("click", abrirNovo);
   $("#busca").addEventListener("input", () => { clearTimeout(timerBusca); timerBusca = setTimeout(carregarLista, 200); });
   $("#filtroStatus").addEventListener("change", carregarLista);
   $("#lista").addEventListener("click", (ev) => {
@@ -362,6 +364,10 @@ function iniciar() {
 
   ligarModais();
   atualizarTudo().catch((e) => toast(e.message, "erro"));
+
+  // aberto a partir do Histórico: /conferencia/?recibo=12
+  const pedido = Number(new URLSearchParams(location.search).get("recibo"));
+  if (pedido) abrir(pedido);
 }
 
 iniciar();

@@ -1,67 +1,107 @@
-/* Tela de Rescisões do painel. Usa as classes do painel (form-card, form-grid, form-group,
-   form-actions, btn-primary) e acrescenta só o que é específico daqui (prefixo resc-). */
+/* Tela de Rescisões e tabela do Histórico, no visual do Figma.
+   Usa as cores definidas em dashboard.css (variáveis --cinza-*, --vermelho-*, etc.)
+   e acrescenta só o que é específico daqui (prefixo resc-). */
 
 .resc-oculto { display: none !important; }
 
-.resc-barra { margin: 0 0 1rem; }
+.resc-barra { margin: 0 0 20px; display: flex; gap: 10px; }
 
-.resc-msg { padding: .75rem 1rem; border-radius: 8px; margin: 0 0 1rem; font-weight: 500; }
-.resc-msg.ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-.resc-msg.erro { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+#resc-nova { background: var(--vermelho-700); }
+#resc-nova:hover { background: var(--vermelho-800); }
 
+.resc-msg { padding: 10px 16px; border-radius: 8px; margin: 0 0 16px; font-size: 14px; font-weight: 500; }
+.resc-msg.ok { background: var(--verde-50); color: var(--verde-700); border: 1px solid var(--verde-200); }
+.resc-msg.erro { background: var(--vermelho-50); color: var(--vermelho-700); border: 1px solid var(--vermelho-200); }
+
+/* tabelas */
 .resc-tabela { width: 100%; border-collapse: collapse; }
-.resc-tabela th, .resc-tabela td { padding: .7rem .8rem; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: .95rem; }
-.resc-tabela th { font-weight: 600; color: #475569; background: #f8fafc; }
+.resc-tabela th {
+  padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: var(--cinza-500);
+  text-transform: uppercase; letter-spacing: .025em; background: #fff; border-bottom: 1px solid var(--cinza-200);
+}
+.resc-tabela td { padding: 14px 16px; font-size: 14px; color: var(--cinza-600); border-bottom: 1px solid var(--cinza-50); text-align: left; }
+.resc-tabela td:nth-child(2) { color: var(--cinza-900); font-weight: 500; }
+.resc-tabela tbody tr:last-child td { border-bottom: 0; }
 .resc-valor { text-align: right !important; white-space: nowrap; }
-.resc-linha { cursor: pointer; }
-.resc-linha:hover, .resc-linha:focus { background: #eff6ff; outline: none; }
-.resc-dica { color: #64748b; font-size: .9rem; margin-top: .8rem; }
+.resc-linha { cursor: pointer; transition: background .15s; }
+.resc-linha:hover, .resc-linha:focus { background: var(--cinza-50); outline: none; }
+.resc-dica { color: var(--cinza-500); font-size: 13px; margin-top: 12px; }
 
-.resc-badge { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 600; margin-left: .3rem; }
-.resc-badge.PENDENTE { background: #e5e7eb; color: #374151; }
-.resc-badge.EM_CONFERENCIA { background: #fef3c7; color: #92400e; }
-.resc-badge.GERADO { background: #dbeafe; color: #1e40af; }
-.resc-badge.ENVIADO { background: #dcfce7; color: #166534; }
-.resc-badge.ERRO_GERACAO, .resc-badge.ERRO_ENVIO { background: #fee2e2; color: #991b1b; }
+/* no histórico a tabela ocupa a largura toda, como no Figma */
+.hist-corpo .resc-tabela th:first-child, .hist-corpo .resc-tabela td:first-child { padding-left: 32px; }
+.hist-corpo .resc-tabela th:last-child, .hist-corpo .resc-tabela td:last-child { padding-right: 32px; }
+.hist-corpo .resc-tabela thead th { position: sticky; top: 0; z-index: 1; }
+.hist-corpo > p, .hist-corpo .resc-dica { padding: 0 32px 16px; }
+.hist-corpo > p:first-child { padding-top: 24px; color: var(--cinza-500); }
 
-.resc-acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; align-items: center; }
-.resc-btn { padding: .6rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #1e293b; cursor: pointer; font: inherit; text-decoration: none; display: inline-block; }
-.resc-btn:hover { background: #f1f5f9; }
-.resc-btn.principal { background: #2563eb; border-color: #2563eb; color: #fff; }
-.resc-btn.principal:hover { background: #1d4ed8; }
+/* status: mesmas cores das etiquetas do Figma */
+.resc-badge {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+}
+.resc-badge.PENDENTE { background: var(--ambar-100); color: var(--ambar-700); }
+.resc-badge.EM_CONFERENCIA { background: var(--azul-100); color: var(--azul-700); }
+.resc-badge.GERADO { background: var(--roxo-100); color: var(--roxo-700); }
+.resc-badge.ENVIADO { background: var(--verde-100); color: var(--verde-700); }
+.resc-badge.ERRO_GERACAO, .resc-badge.ERRO_ENVIO { background: var(--vermelho-100); color: var(--vermelho-700); }
+
+/* botões */
+.resc-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; align-items: center; }
+.resc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px;
+  border: 1px solid var(--cinza-200); border-radius: 6px; background: #fff; color: var(--cinza-900);
+  font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap;
+}
+.resc-btn:hover { background: var(--cinza-50); }
+.resc-btn.principal { background: var(--vermelho-700); border-color: var(--vermelho-700); color: #fff; }
+.resc-btn.principal:hover { background: var(--vermelho-800); }
 .resc-btn[disabled] { opacity: .5; cursor: not-allowed; }
-.resc-envio input { flex: 1; min-width: 260px; padding: .6rem .8rem; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+.resc-envio input {
+  flex: 1; min-width: 260px; height: 36px; padding: 0 12px; border: 1px solid var(--cinza-200);
+  border-radius: 6px; background: var(--cinza-50); font-size: 14px;
+}
 
-.resc-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem 1.5rem; margin: 1.2rem 0; }
-.resc-resumo dt { font-size: .8rem; color: #64748b; }
-.resc-resumo dd { margin: .15rem 0 0; font-weight: 600; }
+/* detalhe */
+.resc-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; margin: 20px 0; }
+.resc-resumo dt { font-size: 12px; color: var(--cinza-400); }
+.resc-resumo dd { margin: 2px 0 0; font-size: 14px; font-weight: 500; color: var(--cinza-800); }
 
-.resc-totais { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.2rem 0; }
-.resc-total { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: .75rem 1.1rem; display: grid; gap: .15rem; min-width: 190px; }
-.resc-total span { font-size: .8rem; color: #64748b; }
-.resc-total strong { font-size: 1.15rem; }
-.resc-total.liquido { background: #ecfdf5; border-color: #a7f3d0; }
+.resc-totais { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+.resc-total {
+  background: var(--cinza-50); border: 1px solid var(--cinza-200); border-radius: 12px;
+  padding: 14px 16px; display: grid; gap: 2px; min-width: 190px;
+}
+.resc-total span { font-size: 12px; font-weight: 500; color: var(--cinza-500); }
+.resc-total strong { font-size: 20px; font-weight: 700; color: var(--cinza-900); }
+.resc-total.liquido { background: var(--verde-50); border-color: var(--verde-100); }
+.resc-total.liquido span { color: var(--verde-700); }
+.resc-total.liquido strong { color: var(--verde-800); }
 
-.resc-grupo { margin: 1.4rem 0 .5rem; font-size: 1.05rem; color: #334155; }
-.resc-envios { padding-left: 1.2rem; margin: .4rem 0; }
-.resc-envios li { margin: .3rem 0; }
+.resc-grupo {
+  margin: 24px 0 8px; font-size: 12px; font-weight: 600; color: var(--cinza-400);
+  text-transform: uppercase; letter-spacing: .025em;
+}
+.resc-envios { padding-left: 20px; margin: 6px 0; font-size: 14px; color: var(--cinza-600); }
+.resc-envios li { margin: 4px 0; }
 
-.resc-verbas input { width: 100%; box-sizing: border-box; padding: .45rem .6rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+.resc-verbas input {
+  width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--cinza-200);
+  border-radius: 6px; background: var(--cinza-50); font-size: 14px;
+}
 .resc-verbas td:nth-child(3) { width: 24%; }
 .resc-verbas td:nth-child(4) { width: 20%; }
 
-.resc-filtro { display: flex; align-items: center; gap: .5rem; margin: 0 0 1rem; color: #475569; font-size: .95rem; cursor: pointer; }
-.resc-filtro input { width: 1rem; height: 1rem; }
-.resc-abrir { color: #2563eb; font-weight: 600; white-space: nowrap; text-align: right !important; }
+.resc-filtro { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--cinza-600); font-size: 14px; cursor: pointer; }
+.resc-filtro input { width: 16px; height: 16px; accent-color: var(--vermelho-700); }
+.resc-abrir { color: var(--azul-600); font-weight: 500; white-space: nowrap; text-align: right !important; }
 
-.resc-aviso { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 8px; padding: .7rem 1rem; margin: 0 0 1rem; font-size: .92rem; }
+.resc-aviso {
+  background: var(--ambar-50); border: 1px solid var(--ambar-200); color: var(--ambar-700);
+  border-radius: 8px; padding: 10px 16px; margin: 0 0 16px; font-size: 14px;
+}
 
-.resc-filtros { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 .6rem; }
-.resc-filtros input[type="search"] { flex: 1; min-width: 240px; padding: .6rem .8rem; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
-.resc-filtros select { padding: .6rem .8rem; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; background: #fff; }
-
-.resc-sugestao { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin: 1.2rem 0 .8rem; }
+.resc-sugestao { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 12px; }
 .resc-sugestao .resc-dica { margin: 0; }
-#resc-sugestao-info ul { margin: .4rem 0 .4rem 1.2rem; padding: 0; }
-#resc-sugestao-info li { margin: .15rem 0; }
-#resc-sugestao-info p { margin: .4rem 0 0; }
+#resc-sugestao-info ul { margin: 6px 0 6px 20px; padding: 0; }
+#resc-sugestao-info li { margin: 2px 0; }
+#resc-sugestao-info p { margin: 6px 0 0; }
