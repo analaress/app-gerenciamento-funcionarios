@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conferência de recibos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <h1>Conferência de recibos</h1>
+  <nav class="contadores" id="contadores">
+    <span><b data-k="pendente">0</b> Pendentes</span>
+    <span><b data-k="em_conferencia">0</b> Em conferência</span>
+    <span><b data-k="gerado">0</b> Gerados</span>
+    <span><b data-k="enviado">0</b> Enviados</span>
+    <span><b data-k="erro">0</b> Com erro</span>
+  </nav>
+  <div class="topo-dir">
+    <a href="/cadastros" class="link-topo">Cadastros</a>
+    <label for="responsavel">Responsável</label>
+    <input id="responsavel" placeholder="seu.usuario" autocomplete="off">
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="lateral">
+    <div class="lateral-filtros">
+      <button class="btn primario largo" id="btnNovo">Novo recibo</button>
+      <input id="busca" type="search" placeholder="Buscar por nome ou CPF">
+      <select id="filtroStatus">
+        <option value="">Todos os status</option>
+        <option value="pendente">Pendente</option>
+        <option value="em_conferencia">Em conferência</option>
+        <option value="gerado">Gerado</option>
+        <option value="enviado">Enviado</option>
+        <option value="erro">Com erro</option>
+      </select>
+    </div>
+    <ul class="lista" id="lista"></ul>
+  </aside>
+
+  <main class="principal" id="principal">
+    <div class="vazio" id="vazio">Selecione um recibo na lista ou crie um novo para começar a conferência.</div>
+
+    <section class="detalhe" id="detalhe" hidden>
+      <div class="detalhe-cab">
+        <div>
+          <h2 id="dNome"></h2>
+          <p class="sub" id="dSub"></p>
+        </div>
+        <span class="badge" id="dBadge"></span>
+      </div>
+
+      <ol class="etapas" id="etapas">
+        <li data-s="pendente">1. Pendente</li>
+        <li data-s="em_conferencia">2. Em conferência</li>
+        <li data-s="gerado">3. Gerado</li>
+        <li data-s="enviado">4. Enviado</li>
+      </ol>
+
+      <div class="aviso-erro" id="avisoErro" hidden></div>
+
+      <div class="grade">
+        <form class="cartao form" id="form" autocomplete="off">
+          <h3>Proventos</h3>
+          <div class="par">
+            <label>Salário base<input name="salario_base" type="number" step="0.01" min="0"></label>
+            <label>Horas extras<input name="horas_extras" type="number" step="0.01" min="0"></label>
+            <label>Adicionais<input name="adicionais" type="number" step="0.01" min="0"></label>
+            <label>Outros proventos<input name="outros_proventos" type="number" step="0.01" min="0"></label>
+          </div>
+          <h3>Descontos</h3>
+          <div class="par">
+            <label>Dependentes (IRRF)<input name="dependentes" type="number" step="1" min="0"></label>
+            <label>Vale-transporte<input name="vale_transporte" type="number" step="0.01" min="0"></label>
+            <label>Outros descontos<input name="outros_descontos" type="number" step="0.01" min="0"></label>
+            <label>INSS informado (opcional)<input name="inss_informado" type="number" step="0.01" min="0"></label>
+            <label>IRRF informado (opcional)<input name="irrf_informado" type="number" step="0.01" min="0"></label>
+          </div>
+          <label class="cheio">Observações <small>(saem em “Mensagens” no recibo)</small>
+            <textarea name="observacoes" rows="3" maxlength="300"></textarea>
+          </label>
+        </form>
+
+        <div class="coluna-recibo">
+          <div class="resumo">
+            <div><span>Vencimentos</span><b id="rVenc">0,00</b></div>
+            <div><span>Descontos</span><b id="rDesc">0,00</b></div>
+            <div class="destaque"><span>Líquido a receber</span><b id="rLiq">0,00</b></div>
+            <div><span>FGTS do mês</span><b id="rFgts">0,00</b></div>
+          </div>
+          <div class="cartao recibo" id="recibo" title="Clique para ampliar"></div>
+          <p class="dica">Clique no recibo para ampliar.</p>
+        </div>
+      </div>
+
+      <details class="cartao historico">
+        <summary>Histórico do recibo</summary>
+        <ul id="historico"></ul>
+      </details>
+    </section>
+
+    <footer class="acoes" id="acoes" hidden></footer>
+  </main>
+</div>
+
+<!-- Modal: novo recibo -->
+<dialog id="dlgNovo" class="modal">
+  <form method="dialog" id="formNovo">
+    <h3>Novo recibo</h3>
+    <label>Colaborador<select name="colaborador_id" id="selColab" required></select></label>
+    <label>Competência<input type="month" name="competencia" id="inpComp" required></label>
+    <p class="nota">Salário, dependentes e vale-transporte são carregados automaticamente.</p>
+    <div class="modal-acoes">
+      <button type="button" class="btn" data-fechar>Cancelar</button>
+      <button type="submit" class="btn primario">Criar recibo</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: registrar envio -->
+<dialog id="dlgEnvio" class="modal">
+  <form method="dialog" id="formEnvio">
+    <h3>Registrar envio</h3>
+    <label>Canal
+      <select name="canal">
+        <option>E-mail</option>
+        <option>WhatsApp</option>
+        <option>Impresso / entregue em mãos</option>
+        <option>Portal do colaborador</option>
+      </select>
+    </label>
+    <label>Resultado
+      <select name="sucesso">
+        <option value="1">Enviado com sucesso</option>
+        <option value="0">Falha no envio</option>
+      </select>
+    </label>
+    <label>Observação<textarea name="observacao" rows="3"></textarea></label>
+    <div class="modal-acoes">
+      <button type="button" class="btn" data-fechar>Cancelar</button>
+      <button type="submit" class="btn primario">Registrar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: reabrir -->
+<dialog id="dlgReabrir" class="modal">
+  <form method="dialog" id="formReabrir">
+    <h3>Reabrir para correção</h3>
+    <p class="nota">O recibo volta para “Pendente” e precisará ser conferido de novo.</p>
+    <label>Motivo<textarea name="motivo" rows="3" required></textarea></label>
+    <div class="modal-acoes">
+      <button type="button" class="btn" data-fechar>Cancelar</button>
+      <button type="submit" class="btn primario">Reabrir</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Modal: recibo ampliado -->
+<dialog id="dlgZoom" class="modal zoom">
+  <div id="zoomConteudo"></div>
+  <div class="modal-acoes"><button type="button" class="btn" data-fechar>Fechar</button></div>
+</dialog>
+
+<div class="toasts" id="toasts"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
